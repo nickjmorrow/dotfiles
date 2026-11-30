@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120">
+<rect x="0" y="0" width="120" height="120" fill="#161b2e"/>
+<circle cx="60" cy="60" r="46" fill="none" stroke="#c9a85c" stroke-width=".9"/>
+<circle cx="60" cy="60" r="42.4" fill="none" stroke="#c9a85c" stroke-width=".8" stroke-dasharray=".6 2.6" stroke-linecap="round" opacity=".85"/>
+<g fill="none" stroke="#8fb3d9" stroke-width=".8" opacity=".9"><ellipse cx="60" cy="60" rx="37" ry="15" transform="rotate(-24 60 60)"/><ellipse cx="60" cy="60" rx="37" ry="15" transform="rotate(24 60 60)"/></g>
+<g fill="#c9a85c"><circle cx="26.2" cy="75.05" r="1.4"/><circle cx="93.8" cy="75.05" r="1.4"/></g>
+<g fill="none" stroke="#c9a85c" stroke-width=".8" stroke-linecap="round"><path d="M11.94 46.22 A50 50 0 0 0 11.94 73.78"/><path d="M108.06 46.22 A50 50 0 0 1 108.06 73.78"/></g>
+<path d="M60 106 V109.6" stroke="#c9a85c" stroke-width=".8" stroke-linecap="round"/><circle cx="60" cy="112" r="2.2" fill="#161b2e" stroke="#c9a85c" stroke-width=".8"/>
+<g id="marker"><path d="M60 2.5 A6 6 0 1 0 60 14.5 A7.5 7.5 0 0 1 60 2.5 Z" fill="#e8dcc0" transform="rotate(-20 60 8.5)"/></g>
+<g fill="none" stroke="#e8dcc0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M46 84 C 49 66, 58 48, 79 37 C 83 52, 75 68, 59 76 C 54 78, 50 80, 46 84 Z" fill="#161b2e"/><path d="M46 84 L75 42" stroke-width="1.2"/><path d="M56 62 L64 64 M62 53 L70 56 M52 71 L58 72" stroke-width=".8" opacity=".85"/></g>
+<path d="M42.5 83 C 40 87, 40 90, 43 91.5 C 46 90, 46 87, 42.5 83 Z" fill="#cf6f45"/>
+</svg>

@@ -35,6 +35,8 @@
     { "name": "Practice", "bundle": "com.nicholai.practice.ios", "glyph": "plate:practice" },
     { "name": "Gin Rummy", "bundle": "com.byterun.ginrummy", "glyph": "plate:ginrummy" },
     { "name": "Poker", "bundle": "cota.iphone.TexasHoldem", "glyph": "plate:poker" },
-    { "name": "Balatro", "bundle": "com.playstack.balatropremium", "glyph": "plate:balatro" }
+    { "name": "Balatro", "bundle": "com.playstack.balatropremium", "glyph": "plate:balatro" },
+    { "name": "Poesie", "bundle": "FunApps.DailyPoem", "glyph": "plate:poesie" },
+    { "name": "Word of the Day", "bundle": "com.wordwordapp.en", "glyph": "plate:wordoftheday" }
   ]
 }
