@@ -19,6 +19,18 @@
     { "name": "Immich",        "bundle": "app.alextran.immich",        "glyph": "plate:immich" },
     { "name": "Linear",        "bundle": "com.linear.ios",             "glyph": "plate:linear" },
     { "name": "Hevy",          "bundle": "com.hevyapp.hevy", "glyph": "plate:hevy" },
-    { "name": "Infuse",        "bundle": "com.firecore.infuse", "glyph": "plate:infuse" }
+    { "name": "Infuse",        "bundle": "com.firecore.infuse", "glyph": "plate:infuse" },
+    { "name": "Home", "bundle": "com.apple.Home", "glyph": "plate:home" },
+    { "name": "Clock", "bundle": "com.apple.mobiletimer", "glyph": "plate:clock" },
+    { "name": "News", "bundle": "com.apple.news", "glyph": "plate:news" },
+    { "name": "AMC", "bundle": "com.vmbc.amc", "glyph": "plate:amc" },
+    { "name": "Roborock", "bundle": "com.roborock.smart", "glyph": "plate:roborock" },
+    { "name": "Taskrabbit", "bundle": "com.taskrabbit.site", "glyph": "plate:taskrabbit" },
+    { "name": "Slack", "bundle": "com.tinyspeck.chatlyio", "glyph": "plate:slack" },
+    { "name": "Bitwarden", "bundle": "com.8bit.bitwarden", "glyph": "plate:bitwarden" },
+    { "name": "Sync", "bundle": "com.sync.mobileapp", "glyph": "plate:sync" },
+    { "name": "Chess", "bundle": "com.chess.iphone", "glyph": "plate:chess" },
+    { "name": "Connect 4", "bundle": "com.outofthebit.fourinarow", "glyph": "plate:connect4" },
+    { "name": "Sudoku", "bundle": "sudoku.puzzle.free.game.brain", "glyph": "plate:sudoku" }
   ]
 }
