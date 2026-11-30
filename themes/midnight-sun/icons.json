@@ -31,6 +31,7 @@
     { "name": "Sync", "bundle": "com.sync.mobileapp", "glyph": "plate:sync" },
     { "name": "Chess", "bundle": "com.chess.iphone", "glyph": "plate:chess" },
     { "name": "Connect 4", "bundle": "com.outofthebit.fourinarow", "glyph": "plate:connect4" },
-    { "name": "Sudoku", "bundle": "sudoku.puzzle.free.game.brain", "glyph": "plate:sudoku" }
+    { "name": "Sudoku", "bundle": "sudoku.puzzle.free.game.brain", "glyph": "plate:sudoku" },
+    { "name": "Practice", "bundle": "com.nicholai.practice.ios", "glyph": "plate:practice" }
   ]
 }
