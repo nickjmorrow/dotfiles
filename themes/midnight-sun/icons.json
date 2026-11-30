@@ -32,6 +32,9 @@
     { "name": "Chess", "bundle": "com.chess.iphone", "glyph": "plate:chess" },
     { "name": "Connect 4", "bundle": "com.outofthebit.fourinarow", "glyph": "plate:connect4" },
     { "name": "Sudoku", "bundle": "sudoku.puzzle.free.game.brain", "glyph": "plate:sudoku" },
-    { "name": "Practice", "bundle": "com.nicholai.practice.ios", "glyph": "plate:practice" }
+    { "name": "Practice", "bundle": "com.nicholai.practice.ios", "glyph": "plate:practice" },
+    { "name": "Gin Rummy", "bundle": "com.byterun.ginrummy", "glyph": "plate:ginrummy" },
+    { "name": "Poker", "bundle": "cota.iphone.TexasHoldem", "glyph": "plate:poker" },
+    { "name": "Balatro", "bundle": "com.playstack.balatropremium", "glyph": "plate:balatro" }
   ]
 }
