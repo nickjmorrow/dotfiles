@@ -27,12 +27,13 @@ Navy-tinted dark with a sunshine-yellow accent, shared across apps.
     - Layout on the phone, 2026-12-05 (reading order; labels are hidden on this phone, so items are named by plate or widget):
       - Page 1: Tarot widget (wide), Hue, Gmail, Ledger issues widget, Coinbox, Wikipedia, Almanac day widget, Courting, Hoard, Forge, Practice.
       - Page 2: Sprig "Up next" widget, a day-schedule widget, Stacks Reading widget (wide), Sync, Claude, X, Slack, Cauldron, Home, Immich, Tend.
-      - Page 3: Eight Sleep widget, Taskrabbit, Fog of World, Roborock, AMC, Omen weather widget (wide), Clock, Maps, Bitwarden, Food, Word of the Day, Claude Duet (stock icon until its bookmark is added; plate `duet` is built).
+      - Page 3: Eight Sleep widget, Taskrabbit, Fog of World, Roborock, AMC, Omen weather widget (wide), Clock, Maps, Bitwarden, Food, Word of the Day, Claude Duet.
       - Page 4: Wikipedia Featured article widget (wide), Video, Chess, Sudoku, Balatro, News, Connect 4, Poker, Gin Rummy, Haunt widget, Poesie.
       - Bottom row: Messages, Music, Grimoire, Search.
-      - Off the home screen on 2026-12-05 (still installed, in the App Library): Shop. To put it back, drag it from the App Library onto page 3.
+      - Off the home screen on 2026-12-05 (still installed, in the App Library): Shop, and Claude Duet's stock icon (its plate bookmark took its place). To put it back, drag it from the App Library onto page 3.
       - Since the 2026-11-30 plan, Tarot, Ledger, Almanac, Sprig, Stacks, Omen and Haunt moved from icons to widgets.
     - What background control (`app_*` tools, no full-screen takeover) can do in iPhone Mirroring, 2026-12-05: the window is 430 × 937 points now. Taps, page swipes (a four-point drag along y 740) and a drag that rests at its start (which opens edit mode) work; the View menu's Home Screen, App Switcher and Spotlight work through `app_menu` but can take a second press. Typing and key presses never reach the phone, and drags don't scroll inside folders or lists, so anything that needs a search field or a scroll (adding a Shortcuts bookmark, finding a file) needs full-screen control or his hands. To read a hidden label, tap the icon's minus in edit mode: the dialog names the app ("Remove “Claude Duet”?"); then Cancel.
+    - Full-screen control, 2026-12-05 (window 430 × 937 points, at the screen's left edge; the phone spans about x 13-380, y 67-870 in screen pixels): a page swipe must start on empty space (y ≈ 688, below the last row of icons), or the mouse-down lifts the icon under it and the swipe carries it to the next page, pushing that page's items along. Dropping on an icon's centre makes a folder: drop only into empty slots, and to reorder a row move items one at a time into gaps (iOS keeps gaps). Moving a widget sideways over icons swaps their sides.
     - Read every delete dialog before confirming: "Delete Bookmark" is one of these icons, but a dock icon can be a real app (the dialog then offers "Delete App"; cancel it). Avoid dragging over the Files list: it opens a context menu.
 
 ## Mac app icons
