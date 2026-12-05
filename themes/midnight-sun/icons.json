@@ -37,6 +37,7 @@
     { "name": "Poker", "bundle": "cota.iphone.TexasHoldem", "glyph": "plate:poker" },
     { "name": "Balatro", "bundle": "com.playstack.balatropremium", "glyph": "plate:balatro" },
     { "name": "Poesie", "bundle": "FunApps.DailyPoem", "glyph": "plate:poesie" },
-    { "name": "Word of the Day", "bundle": "com.wordwordapp.en", "glyph": "plate:wordoftheday" }
+    { "name": "Word of the Day", "bundle": "com.wordwordapp.en", "glyph": "plate:wordoftheday" },
+    { "name": "Claude Duet", "bundle": "com.anthropic.aibo", "glyph": "plate:duet" }
   ]
 }
