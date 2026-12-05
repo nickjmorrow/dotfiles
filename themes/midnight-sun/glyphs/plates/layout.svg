@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120">
+<rect x="0" y="0" width="120" height="120" fill="#0f2321"/>
+<g fill="none" stroke="#c9a85c" stroke-linecap="round">
+ <circle cx="60" cy="60" r="46" stroke-width=".9"/>
+ <circle cx="60" cy="60" r="42" stroke-width="3.6" stroke-dasharray=".9 7.347" opacity=".85"/>
+ <circle cx="60" cy="60" r="38" stroke-width=".5" opacity=".5"/>
+ <path d="M108 60 H113 M60 108 V113 M12 60 H7" stroke-width=".9"/>
+</g>
+<rect x="31" y="31" width="58" height="58" fill="none" stroke="#c9a85c" stroke-width=".8" stroke-linejoin="round" opacity=".9"/>
+<g fill="none" stroke="#6aa89a" stroke-width=".8" stroke-linecap="round"><path d="M44 91.5 H76 M51 96.5 H69"/></g>
+<g fill="#c9a85c"><circle cx="31" cy="31" r="1.4"/><circle cx="89" cy="31" r="1.4"/><circle cx="31" cy="89" r="1.4"/><circle cx="89" cy="89" r="1.4"/><circle cx="44" cy="91.5" r="1.4"/><circle cx="76" cy="91.5" r="1.4"/></g>
+<g id="marker"><path d="M60 3 L64 8.5 L60 14 L56 8.5 Z" fill="#0f2321" stroke="#c9a85c" stroke-width="1" stroke-linejoin="round"/></g>
+<g fill="none" stroke="#e8dcc0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="44" y="34" width="32" height="52" rx="5.5" fill="#0f2321"/>
+ <path d="M55.5 80.5 H64.5" stroke-width="1.2"/>
+</g>
+<g fill="#e8dcc0" opacity=".9"><rect x="48.5" y="42.0" width="5.2" height="5.2" rx="1.2"/><rect x="56.3" y="42.0" width="5.2" height="5.2" rx="1.2"/><rect x="64.1" y="42.0" width="5.2" height="5.2" rx="1.2"/><rect x="48.5" y="49.8" width="5.2" height="5.2" rx="1.2"/><rect x="64.1" y="49.8" width="5.2" height="5.2" rx="1.2"/><rect x="48.5" y="57.6" width="5.2" height="5.2" rx="1.2"/><rect x="56.3" y="57.6" width="5.2" height="5.2" rx="1.2"/><rect x="64.1" y="57.6" width="5.2" height="5.2" rx="1.2"/><rect x="48.5" y="65.4" width="5.2" height="5.2" rx="1.2"/><rect x="56.3" y="65.4" width="5.2" height="5.2" rx="1.2"/><rect x="64.1" y="65.4" width="5.2" height="5.2" rx="1.2"/></g>
+<rect x="56.3" y="49.8" width="5.2" height="5.2" rx="1.2" fill="#cf6f45"/>
+</svg>
