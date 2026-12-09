@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120">
+<rect x="0" y="0" width="120" height="120" fill="#0f2321"/>
+<g fill="none" stroke="#c9a85c" stroke-linecap="round">
+ <circle cx="60" cy="60" r="46" stroke-width=".9"/>
+ <circle cx="60" cy="60" r="42" stroke-width="3.6" stroke-dasharray=".9 7.347" opacity=".85"/>
+ <circle cx="60" cy="60" r="38" stroke-width=".5" opacity=".5"/>
+ <path d="M108 60 H113 M60 108 V113 M12 60 H7" stroke-width=".9"/>
+</g>
+<g fill="none" stroke="#c9a85c" stroke-width=".8" stroke-linejoin="round" opacity=".9">
+ <path d="M35 35 H85 V85 H35 Z"/>
+ <path d="M35 35 L45 45 M85 35 L75 45 M35 85 L45 75 M85 85 L75 75" stroke-width=".6"/>
+</g>
+<g fill="none" stroke="#6aa89a" stroke-width=".8" stroke-linecap="round"><path d="M47 91 H73 M53 96 H67"/></g>
+<g fill="#c9a85c"><circle cx="35" cy="35" r="1.4"/><circle cx="85" cy="35" r="1.4"/><circle cx="35" cy="85" r="1.4"/><circle cx="85" cy="85" r="1.4"/><circle cx="47" cy="91" r="1.4"/><circle cx="73" cy="91" r="1.4"/></g>
+<g id="marker"><path d="M60 3 L64 8.5 L60 14 L56 8.5 Z" fill="#0f2321" stroke="#c9a85c" stroke-width="1" stroke-linejoin="round"/></g>
+<path d="M60 32 Q64 53.5 83 58.5 Q64 63.5 60 85 Q56 63.5 37 58.5 Q56 53.5 60 32 Z" fill="#0f2321" stroke="#e8dcc0" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M60 53 L64 58.5 L60 64 L56 58.5 Z" fill="#cf6f45"/>
+</svg>
