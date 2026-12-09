@@ -1,6 +1,6 @@
 ---
 name: dashboard-builder
-description: Builds a live HTML progress dashboard in .dashboard/ for a long task. Call before starting any task with more than 5 steps or likely over 30 minutes.
+description: Builds a live HTML progress dashboard in .dashboard/ for a long task. Call when he'll be away or will need to answer questions mid-task.
 model: opus
 effort: medium
 memory: user
