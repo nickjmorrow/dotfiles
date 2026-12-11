@@ -27,7 +27,7 @@ The rules:
   - "finer" (stroke widths of brass line work) and "sparser" (share of a dotted ring's dots kept) default to 1 (off):
     finer, sparser line work read emptier at 60 px and was the first to go at 16 px.
 """
-import json
+import sys, json
 import math
 import re
 import shutil
@@ -382,6 +382,8 @@ def lint(look, m):
 
 def cmd(args):
     look, m = read(args.file), plates.manifest()
+    if not re.fullmatch(r"[a-z][a-z0-9-]*", str(look.get("id", ""))):
+        sys.exit(f"plates.py look: the look's id must be lower-case letters, digits and hyphens (not {look.get('id')!r})")
     stage = STAGE / look["id"]
     problems = lint(look, m)
     for p in problems:
