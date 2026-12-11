@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120">
+<rect x="0" y="0" width="120" height="120" fill="#33290f"/>
+<circle cx="60" cy="60" r="46" fill="none" stroke="#b8b4d8" stroke-width="0.9"/>
+<circle cx="60" cy="60" r="41" fill="none" stroke="#c9a85c" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="15.47 6" stroke-dashoffset="-3.00" opacity="1" transform="rotate(-75 60 60)"/>
+<path d="M76.50 31.42 L93.00 60.00 L76.50 88.58 L43.50 88.58 L27.00 60.00 L43.50 31.42 Z M76.50 31.42 L43.50 88.58 M93.00 60.00 L27.00 60.00 M76.50 88.58 L43.50 31.42" fill="none" stroke="#c9a85c" stroke-width=".6" stroke-linejoin="round" opacity=".8"/>
+<g fill="#c9a85c"><circle cx="76.50" cy="31.42" r="1.5"/><circle cx="93.00" cy="60.00" r="1.5"/><circle cx="76.50" cy="88.58" r="1.5"/><circle cx="43.50" cy="88.58" r="1.5"/><circle cx="27.00" cy="60.00" r="1.5"/><circle cx="43.50" cy="31.42" r="1.5"/></g>
+<g id="marker"><path d="M60 2.5 L61.3 6.7 L65.5 8 L61.3 9.3 L60 13.5 L58.7 9.3 L54.5 8 L58.7 6.7 Z" fill="#e8dcc0"/></g>
+<g fill="none" stroke="#e8dcc0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M47 41 H67 L74 48 V80 H47 Z" fill="#33290f"/><path d="M67 41 V48 H74"/><g stroke-width="1"><path d="M52 63 H69 M52 68 H69 M52 73 H63"/></g></g>
+<g stroke="#c9a85c" stroke-width=".8" stroke-linecap="round"><path d="M60.5 47.5 V45.5 M66 53.5 H68 M53 53.5 H55 M56.6 49.6 L55.2 48.2 M64.4 49.6 L65.8 48.2"/></g>
+<circle cx="60.5" cy="53.5" r="3" fill="#cf6f45"/>
+</svg>
