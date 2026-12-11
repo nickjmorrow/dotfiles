@@ -299,8 +299,9 @@ def prove(look, m, stage):
           + ("".join(f"\n  {d}" for d in differ[:20]) if differ else ""))
 
 
-def steps(look, m, stage):
-    """What applying this look takes, per kind, with nothing done."""
+def steps(look, m, stage, with_bookmarks=False):
+    """What applying this look takes, per kind, with nothing done. The iPhone bookmarks are their own group, left
+    out unless asked for: a seasonal look covers widgets, his own apps' icons and the Mac icons."""
     lid = look["id"]
     have = stage.exists()
     n_iphone = len(list((stage / "iphone").glob("*.png"))) if have else len(bookmarks())
@@ -315,13 +316,18 @@ def steps(look, m, stage):
     print(f"     init(); then SharedLook.save(\"{lid}\", appGroup:) and a timeline reload switch it. Needs his yes per app.")
     print(f"2. His own apps' icons ({len(sets)} icon sets in looks/{lid}/apps): copy each over the app's AppIcon set and deploy, or")
     print("   ship them as alternate icons once and switch in the app (iOS shows one system alert). Each app is its chat's.")
-    print(f"3. iPhone bookmark icons ({n_iphone} images in looks/{lid}/iphone): copy them to iCloud 'Midnight Sun icons' (reaches the")
-    print("   phone: needs his yes), then re-add each home-screen bookmark through iPhone Mirroring (Shortcuts > Add to Home")
-    print("   Screen > the image), delete the old one and put the new one in its slot. Only bookmarks on the home screen need")
-    print("   re-adding (the iPhone Layout says which); the rest only need the image. A profile of web clips can't replace")
-    print("   this on an unsupervised iPhone (its target-app key needs MDM; every launch would show a blank page first).")
-    print(f"4. Mac app icons ({n_mac} in looks/{lid}/mac): write '{lid}' to ~/.config/midnight-sun/look; the hourly apply-icons")
+    print(f"3. Mac app icons ({n_mac} in looks/{lid}/mac): write '{lid}' to ~/.config/midnight-sun/look; the hourly apply-icons")
     print("   job then applies them (or run mac/apply-icons.sh once). Needs his yes; nothing else changes on the Mac.")
+    if with_bookmarks:
+        print(f"\nOptional, on request only: iPhone bookmark icons ({n_iphone} images in looks/{lid}/iphone). Copy them to iCloud")
+        print("   'Midnight Sun icons' (reaches the phone: needs his yes), then re-add each home-screen bookmark through iPhone")
+        print("   Mirroring (Shortcuts > Add to Home Screen > the image), delete the old one and put the new one in its slot.")
+        print("   Only bookmarks on the home screen need re-adding (the iPhone Layout says which); the rest only need the image.")
+        print("   A profile of web clips can't replace this on an unsupervised iPhone (its target-app key needs MDM; every")
+        print("   launch would show a blank page first).")
+    else:
+        print(f"\nLeft out: the iPhone bookmark icons ({n_iphone} images, made in looks/{lid}/iphone). They take re-adding each")
+        print("bookmark by hand, so they are only on request: --steps --bookmarks lists them.")
     print("\nSwitching back: the same steps with the standard look (scripts/reskin standard; the look file says standard; for")
     print("the Mac, delete ~/.config/midnight-sun/look).")
 
@@ -389,7 +395,7 @@ def cmd(args):
         if problems:
             print("DIFFERENT: elements.json and the standard look")
     elif args.do == "steps":
-        steps(look, m, stage)
+        steps(look, m, stage, getattr(args, "bookmarks", False))
     elif args.do in ("sheet", "check16"):
         picked = sorted(m["plates"])
         svg = sheet_svg(look, m, picked) if args.do == "sheet" else sheet_svg(look, m, picked, px=16, gap=8, cols=10, label=False)

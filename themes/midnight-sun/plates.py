@@ -324,7 +324,8 @@ def main():
     import looks  # the plates in any look (looks.py; the look files are SharedUI's, made by its scripts/reskin)
     s = sub.add_parser("look", help="the plates in a look: build, steps, prove, sheet OUT, check16 OUT")
     s.add_argument("file"); s.add_argument("do", choices=("build", "steps", "prove", "sheet", "check16"))
-    s.add_argument("out", nargs="?"); s.set_defaults(fn=looks.cmd)
+    s.add_argument("out", nargs="?"); s.add_argument("--bookmarks", action="store_true", help="steps: include the iPhone bookmarks")
+    s.set_defaults(fn=looks.cmd)
     args = p.parse_args()
     return args.fn(args)
 
