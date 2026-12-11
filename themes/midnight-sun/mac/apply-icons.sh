@@ -3,6 +3,7 @@
 # Run by the LaunchAgent com.nicholai.midnight-sun-icons (see ../README.md, "Mac app icons").
 #   apply-icons.sh           apply any missing icon
 #   apply-icons.sh --check   change nothing; exit 1 if an installed app lacks its icon
+# The look (today's or another) comes from ~/.config/midnight-sun/look; see below.
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 HERE="${0:A:h}"
@@ -22,6 +23,17 @@ typeset -A ICONS=(
   "/Applications/Google Chrome.app" "$HERE/chrome.png"
   "/Applications/Visual Studio Code.app" "$HERE/vscode.png"
 )
+
+# The look: a name in ~/.config/midnight-sun/look (e.g. "winter") swaps each PNG for ../looks/<name>/mac/<name>.png,
+# made by shared-ui's scripts/reskin <name>; no file, "standard", or a look with no PNG keeps today's. Switching back
+# is deleting the file (or writing "standard").
+LOOK_FILE="$HOME/.config/midnight-sun/look"
+look="$(cat "$LOOK_FILE" 2>/dev/null | tr -d '[:space:]')"
+if [[ -n "$look" && "$look" != "standard" && "$look" != */* ]]; then
+  for app png in "${(@kv)ICONS}"; do
+    [[ -f "$HERE/../looks/$look/mac/${png:t}" ]] && ICONS[$app]="$HERE/../looks/$look/mac/${png:t}"
+  done
+fi
 
 check_only=0
 [[ "${1:-}" == "--check" ]] && check_only=1

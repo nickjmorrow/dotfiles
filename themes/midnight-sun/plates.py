@@ -9,6 +9,10 @@
                                  revision's version sits beside today's
   plates.py mac [name ...]       draw mac/<name>.png (824 px tile, radius 185, on 1024 with a soft shadow)
                                  for every plate that already has a PNG there (or the ones named)
+  plates.py look LOOK.json build|steps|prove|sheet OUT|check16 OUT
+                                 the plates in a look (looks.py): its plate icons, iPhone bookmark images, Mac icons
+                                 and his apps' icon files, into looks/<id>/; it writes no app repo, iCloud folder or
+                                 installed app. Run through shared-ui's scripts/reskin <look>.
   plates.py export [name ...]    write a plate into his own apps' icon files (the "apps" map in elements.json,
                                  paths under ~/Projects): icon sets, web icons, the repo's copy of the plate.
                                  It only writes files; committing, building and deploying each app is separate.
@@ -317,6 +321,10 @@ def main():
         s = sub.add_parser(name); s.add_argument("names", nargs="*"); s.set_defaults(fn=fn)
     s = sub.add_parser("sheet"); s.add_argument("out"); s.add_argument("names", nargs="*")
     s.add_argument("--ref"); s.add_argument("--only"); s.set_defaults(fn=sheet)
+    import looks  # the plates in any look (looks.py; the look files are SharedUI's, made by its scripts/reskin)
+    s = sub.add_parser("look", help="the plates in a look: build, steps, prove, sheet OUT, check16 OUT")
+    s.add_argument("file"); s.add_argument("do", choices=("build", "steps", "prove", "sheet", "check16"))
+    s.add_argument("out", nargs="?"); s.set_defaults(fn=looks.cmd)
     args = p.parse_args()
     return args.fn(args)
 
