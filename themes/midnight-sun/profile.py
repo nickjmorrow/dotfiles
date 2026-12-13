@@ -79,7 +79,13 @@ def build(a):
         png = icon(f)
         if a.mode in ("target", "both"):
             # the URL is handed to the named app; a bare https page it doesn't own is ignored and the app just opens
-            clips.append(clip(name, name + (" A" if a.mode == "both" else ""), png, "https://localhost/", app["bundle"], "a" if a.mode == "both" else ""))
+            # tried 2026-12-13: a target with an https page the app doesn't own opened the page in a web view, not the app.
+            # So the shortcut's own URL is handed straight to Shortcuts, which runs it; an app with a known URL scheme
+            # ("scheme" in icons.json) is handed that instead.
+            if app.get("scheme"):
+                clips.append(clip(name, name + (" A" if a.mode == "both" else ""), png, app["scheme"], app["bundle"], "a" if a.mode == "both" else ""))
+            if a.mode == "target" and not app.get("scheme") or a.mode == "both":
+                clips.append(clip(name, name + (" C" if a.mode == "both" else ""), png, run_url(name), "com.apple.shortcuts", "c" if a.mode == "both" else ""))
         if a.mode in ("shortcut", "both"):
             clips.append(clip(name, name + (" B" if a.mode == "both" else ""), png, run_url(name), None, "b" if a.mode == "both" else ""))
     for menu in menus:
