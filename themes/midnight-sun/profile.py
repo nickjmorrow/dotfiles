@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""All the iPhone bookmark icons as one configuration profile, so a new look is one install instead of forty
+"""TESTED 2026-12-13 ON HIS iPHONE, AND IT DOES NOT OPEN APPS: a profile's bookmark shows the right picture and installs
+in one go, but on an unmanaged phone iOS ignores TargetApplicationBundleIdentifier and loads the URL in a web view.
+Tried: an https page with the app as target (web view, "can't open the page"); shortcuts://run-shortcut alone, the same
+with com.apple.shortcuts as target, and headspace:// with the app as target (all a black web view). Kept for the
+record and for a managed phone; today's bookmarks stay the ones Shortcuts adds.
+
+All the iPhone bookmark icons as one configuration profile, so a new look is one install instead of forty
 bookmarks re-added by hand.
 
   profile.py build [--images DIR] [--only Name,Name] [--mode target|shortcut|both] [--out FILE]
