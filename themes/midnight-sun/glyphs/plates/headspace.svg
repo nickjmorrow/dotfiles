@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120">
+<rect x="0" y="0" width="120" height="120" fill="#161b2e"/>
+<circle cx="60" cy="60" r="46" fill="none" stroke="#c9a85c" stroke-width=".9"/>
+<circle cx="60" cy="60" r="43.4" fill="none" stroke="#c9a85c" stroke-width=".5" opacity=".7"/>
+<circle cx="60" cy="60" r="36" fill="none" stroke="#8fb3d9" stroke-width=".8" stroke-dasharray=".6 2.6" stroke-linecap="round" opacity=".9"/>
+<g fill="none" stroke="#c9a85c" stroke-width=".8" opacity=".9"><ellipse cx="60" cy="60" rx="33" ry="13" transform="rotate(-32 60 60)"/><ellipse cx="60" cy="60" rx="33" ry="13" transform="rotate(32 60 60)"/></g>
+<g fill="#c9a85c"><circle cx="32" cy="77.5" r="1.4"/><circle cx="88" cy="77.5" r="1.4"/><circle cx="32" cy="42.5" r="1.4"/><circle cx="88" cy="42.5" r="1.4"/></g>
+<g id="marker"><path d="M60 2.5 A6 6 0 1 0 60 14.5 A7.5 7.5 0 0 1 60 2.5 Z" fill="#e8dcc0" transform="rotate(-20 60 8.5)"/></g>
+<circle cx="60" cy="60" r="18" fill="#161b2e" stroke="#e8dcc0" stroke-width="1.8"/>
+<g fill="none" stroke="#e8dcc0" stroke-width="1.6" stroke-linecap="round"><path d="M50 60 Q53.5 63.6 57 60"/><path d="M63 60 Q66.5 63.6 70 60"/><path d="M54 67.5 Q60 72.5 66 67.5"/></g>
+<circle cx="60" cy="50.5" r="2.3" fill="#cf6f45"/>
+</svg>

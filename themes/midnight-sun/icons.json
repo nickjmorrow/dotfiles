@@ -26,6 +26,7 @@
     { "name": "AMC", "bundle": "com.vmbc.amc", "glyph": "plate:amc" },
     { "name": "Roborock", "bundle": "com.roborock.smart", "glyph": "plate:roborock" },
     { "name": "Taskrabbit", "bundle": "com.taskrabbit.site", "glyph": "plate:taskrabbit" },
+    { "name": "Headspace", "bundle": "com.getsomeheadspace.headspace", "glyph": "plate:headspace" },
     { "name": "Slack", "bundle": "com.tinyspeck.chatlyio", "glyph": "plate:slack" },
     { "name": "Bitwarden", "bundle": "com.8bit.bitwarden", "glyph": "plate:bitwarden" },
     { "name": "Sync", "bundle": "com.sync.mobileapp", "glyph": "plate:sync" },
