@@ -48,7 +48,7 @@
     "tarot": ["tarot/design/tarot-plate.svg", "tarot/app/Tarot/Assets.xcassets/AppIcon.appiconset"],
     "stacks": ["stacks/app/Stacks/Assets.xcassets/AppIcon.appiconset"],
     "layout": ["device-layout/design/layout-plate.svg", "device-layout/App/Mac/Assets.xcassets/AppIcon.appiconset"], "almanac": ["almanac/Almanac/Assets.xcassets/AppIcon.appiconset"],
-    "lore": ["lore/app/Mac/Assets.xcassets/AppIcon.appiconset"]
+    "lore": ["lore/app/Mac/Assets.xcassets/AppIcon.appiconset", "lore/app/Phone/Assets.xcassets/AppIcon.appiconset"]
   },
   "allow": {
     "chrome": [
