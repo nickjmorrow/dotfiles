@@ -278,8 +278,9 @@ def apps(m, out):
                 plates.ico(n, t)
 
 
-def prove(look, m, stage):
-    """The standard look must give back what is there today, byte for byte."""
+def prove(look, m, stage, others=()):
+    """The standard look must give back what is there today, byte for byte. His apps' icon files may be in another
+    look (others: its resolved look files): a file that isn't the standard one must be that look's, byte for byte."""
     build(look, m, stage)
     root = Path.home() / "Projects"
     checks = [("plates", stage / "plates", plates.PLATES, "*.svg"), ("Mac icons", stage / "mac", plates.MAC, "*.png"),
@@ -295,8 +296,20 @@ def prove(look, m, stage):
     made = [p for p in sorted((stage / "apps").rglob("*")) if p.is_file()]
     differ = [str(p.relative_to(stage / "apps")) for p in made
               if (root / p.relative_to(stage / "apps")).read_bytes() != p.read_bytes()]
-    print(f"{'same' if not differ else 'DIFFERENT'}: his apps' icon files, {len(made) - len(differ)} of {len(made)} equal"
-          + ("".join(f"\n  {d}" for d in differ[:20]) if differ else ""))
+    shipped = {"standard": len(made) - len(differ)}
+    for path in others if differ else ():
+        other = read(path)
+        other_stage = STAGE / f"{other['id']}-proof"
+        build(other, m, other_stage)
+        theirs = [d for d in differ if (other_stage / "apps" / d).exists()
+                  and (other_stage / "apps" / d).read_bytes() == (root / d).read_bytes()]
+        shutil.rmtree(other_stage)
+        if theirs:
+            shipped[other["id"]] = len(theirs)
+            differ = [d for d in differ if d not in theirs]
+    looks = ", ".join(f"{n} {k}" for k, n in shipped.items() if n)
+    print(f"{'same' if not differ else 'DIFFERENT'}: his apps' icon files, {len(made) - len(differ)} of {len(made)} "
+          f"equal to a look's ({looks})" + ("".join(f"\n  {d}" for d in differ[:20]) if differ else ""))
 
 
 def steps(look, m, stage, with_bookmarks=False):
@@ -392,7 +405,8 @@ def cmd(args):
         build(look, m, stage)
         print(f"looks/{look['id']}: {sum(1 for p in stage.rglob('*') if p.is_file())} files")
     elif args.do == "prove":
-        prove(look, m, STAGE / "standard-proof")
+        others = [p for p in sorted(Path(args.file).parent.glob("*.json")) if p.resolve() != Path(args.file).resolve()]
+        prove(look, m, STAGE / "standard-proof", others)
         shutil.rmtree(STAGE / "standard-proof")
         if problems:
             print("DIFFERENT: elements.json and the standard look")
