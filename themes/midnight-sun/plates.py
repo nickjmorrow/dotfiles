@@ -13,6 +13,10 @@
                                  the plates in a look (looks.py): its plate icons, iPhone bookmark images, Mac icons
                                  and his apps' icon files, into looks/<id>/; it writes no app repo, iCloud folder or
                                  installed app. Run through shared-ui's scripts/reskin <look>.
+  plates.py alternates [--looks DIR] [--root DIR] [--dry-run] [app ...]
+                                 every look's iPhone icon as an alternate set (AppIcon-<look id>.appiconset) beside each
+                                 app's AppIcon set, under --root (~/Projects), so an app can switch icons without a
+                                 reinstall. Writes only those sets; never AppIcon, Mac or watch sets or project files.
   plates.py export [name ...]    write a plate into his own apps' icon files (the "apps" map in elements.json,
                                  paths under ~/Projects): icon sets, web icons, the repo's copy of the plate.
                                  It only writes files; committing, building and deploying each app is separate.
@@ -314,6 +318,90 @@ def export(args):
     return 0
 
 
+# ---- season icons inside the apps ----------------------------------------------------------------------------------
+
+LOOKS = Path.home() / "Projects" / "shared-ui" / "Sources" / "SharedUI" / "Resources" / "Looks"
+
+
+def iphone_set(contents):
+    """Whether an icon set's Contents.json has an iPhone or iPad icon (a watch icon is also "universal")."""
+    return any(im.get("idiom") in ("iphone", "ipad") or
+               (im.get("idiom") == "universal" and im.get("platform", "ios") == "ios") for im in contents["images"])
+
+
+def alternate_contents():
+    """The Contents.json of a single-size iOS icon set, spelled as Xcode spells it."""
+    data = {"images": [{"filename": "icon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}],
+            "info": {"author": "xcode", "version": 1}}
+    return (json.dumps(data, indent=2, separators=(",", " : ")) + "\n").encode()
+
+
+def alternates(args):
+    """For each look and each app's iPhone icon set P: P's sibling AppIcon-<look id>.appiconset, one flat 1024 px PNG
+    of the plate in that look (drawn as `look build` draws it). A file already holding those bytes is left alone."""
+    import looks
+    m = manifest()
+    apps = m.get("apps", {})
+    unknown = [n for n in args.names if n not in apps]
+    if unknown:
+        sys.exit(f"not in elements.json's apps: {', '.join(unknown)}")
+    files = sorted(Path(args.looks).expanduser().glob("*.json"))
+    if not files:
+        sys.exit(f"no look files in {args.looks}")
+    failed = 0
+    found = []
+    for path in files:
+        try:
+            look = looks.read(path)
+            if not re.fullmatch(r"[a-z][a-z0-9-]*", str(look.get("id", ""))):
+                raise ValueError(f"the look's id must be lower-case letters, digits and hyphens, not {look.get('id')!r}")
+            found.append(look)
+        except Exception as e:
+            print(f"FAILED: {path.name}: {e!r}"); failed += 1
+
+    root = Path(args.root).expanduser()
+    for n in sorted(set(args.names) or apps):
+        for rel in apps[n]:
+            if not rel.endswith(".appiconset"):
+                continue
+            primary = root / rel
+            try:
+                if primary.name != "AppIcon.appiconset":
+                    print(f"skipped: {rel} (not an AppIcon set)"); continue
+                if not (primary / "Contents.json").exists():
+                    print(f"skipped: {rel} (not there)"); continue
+                if not iphone_set(json.loads((primary / "Contents.json").read_text())):
+                    print(f"skipped: {rel} (no iPhone or iPad icon)"); continue
+            except Exception as e:
+                print(f"FAILED: {rel}: {e!r}"); failed += 1; continue
+            for look in found:
+                out = primary.parent / f"AppIcon-{look['id']}.appiconset"
+                label = str(out.relative_to(root))
+                if args.dry_run:
+                    print(f"would write: {label}"); continue
+                try:
+                    with tempfile.TemporaryDirectory() as tmp:
+                        png = Path(tmp) / "icon-1024.png"
+                        render(looks.look_svg(n, m, look), png, 1024, flat=True)
+                        made = {"icon-1024.png": png.read_bytes(), "Contents.json": alternate_contents()}
+                    changed = {f: b for f, b in made.items()
+                               if not (out / f).exists() or (out / f).read_bytes() != b}
+                    if changed:
+                        out.mkdir(exist_ok=True)
+                        for f, b in changed.items():
+                            (out / f).write_bytes(b)
+                    print(f"{'written' if changed else 'unchanged'}: {label}")
+                except Exception as e:
+                    why = e.stderr.decode(errors="replace").strip() if getattr(e, "stderr", None) else repr(e)
+                    print(f"FAILED: {label}: {why}"); failed += 1
+    print("\nOnce per app: set ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES on its iOS target in project.yml, so every\n"
+          "AppIcon-* set ships as an alternate. A new look: add its look file in shared-ui, run `plates.py alternates`, then\n"
+          "rebuild each app once.")
+    if failed:
+        print(f"{failed} failure(s)")
+    return 1 if failed else 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="what", required=True)
@@ -321,6 +409,10 @@ def main():
         s = sub.add_parser(name); s.add_argument("names", nargs="*"); s.set_defaults(fn=fn)
     s = sub.add_parser("sheet"); s.add_argument("out"); s.add_argument("names", nargs="*")
     s.add_argument("--ref"); s.add_argument("--only"); s.set_defaults(fn=sheet)
+    s = sub.add_parser("alternates", help="every look's iPhone icon as an alternate icon set in each app")
+    s.add_argument("names", nargs="*"); s.add_argument("--looks", default=str(LOOKS))
+    s.add_argument("--root", default=str(Path.home() / "Projects")); s.add_argument("--dry-run", action="store_true")
+    s.set_defaults(fn=alternates)
     import looks  # the plates in any look (looks.py; the look files are SharedUI's, made by its scripts/reskin)
     s = sub.add_parser("look", help="the plates in a look: build, steps, prove, sheet OUT, check16 OUT")
     s.add_argument("file"); s.add_argument("do", choices=("build", "steps", "prove", "sheet", "check16"))
